@@ -32,10 +32,8 @@ API Listing
 def a_basic_method
   "I am a basic method!"
 end
-```
-
-uncomment (Remove the '#') below to call the above method
 a_basic_method
+```
 
   This is about as basic as a method can get, We start with the "def" keyword and end with "end".
   After def we have the name of the method. In Ruby these are always snake_cased. On the middle line,
@@ -45,14 +43,16 @@ a_basic_method
   result of the entire method.
   Here is an example of a method with arguments:
 
-`def echo(word)`
-  `word`
-`end`
+```rb
+def echo(word)
+  word
+end
 
-` echo("Hello")`
- `echo "Hello"`
- `echo 2`
- `echo "Doowutyalike"`
+echo("Hello")
+echo "Hello"
+echo 2
+echo "Doowutyalike"
+```
 
 =begin
   The echo method takes in a value of any kind and hands it right back to you. Nothing too special,
