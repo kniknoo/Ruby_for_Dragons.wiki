@@ -54,15 +54,15 @@ echo 2
 echo "Doowutyalike"
 ```
 
-=begin
+
   The echo method takes in a value of any kind and hands it right back to you. Nothing too special,
   but you can see an argument can be passed after the name of the method. When defining a method,
   parentheses are optional if there is a single value, eg "def echo word ...". When calling a method,
   parentheses are completely optional but be sure not to confuse yourself or the parser. When in
   doubt, use the parentheses.
   Here are two more methods demonstrating default values.
-=end
 
+```rb
 def echo_hello_or(word = "Hello!")
   word
 end
@@ -71,101 +71,97 @@ def echo_word(word: "World")
   word
 end
 
-# echo_hello_or
-# echo_hello_or "World"
+echo_hello_or
+echo_hello_or "World"
 
-# echo_word
-# echo_word(word: "Hello")
+echo_word
+echo_word(word: "Hello")
+```
 
-
-=begin
   When a default argument is defined, there is no need to add any further information. When starting
   out, favor the " = " notation. especially when using multiple arguments. There are some nuances to be
   aware of about the order of arguments that will come up as you try more advanced methods. In short,
   " = " represents positional arguments, while "word:" can be given in any order.
   for example:
   (note "p", "print", and "puts" all display results on the screen. We'll see them more in a later section)
-=end
 
+```rb
 def print_two_words(word1 = "Hello", word2 = "World!")
   p word1
   p word2
 end
 
-# print_two_words
-# print_two_words "Goodbye"
-# print_two_words "Goodbye", "Dave"
+print_two_words
+print_two_words "Goodbye"
+print_two_words "Goodbye", "Dave"
+```
 
+In the example above, we can only give values in order. On the other hand:
 
-# In the example above, we can only give values in order. On the other hand:
-
+```rb
 def puts_two_words(word1: "Hello", word2: "World!")
   puts word1
   puts word2
 end
 
-# puts_two_words word2: "Dave!"
+puts_two_words word2: "Dave!"
+```
 
-=begin
   (If you're following along with Ruby, you may see the subtle difference between p and puts in their
   Implied Returns. We'll discuss the implications of that difference when we get to Booleans.)
   By using a named argument, we can choose what value to change. Again be carfeul mixing the two
   together, ALL positional arguments must come before named ones.
   That's the basics of methods. There's always more to learn, this is far from an exhaustive look
   at how they can work, but we'll expand on this as we continue along.
-=end
 
-=begin
-  Arrays
+#  Arrays
   First Methods and then Arrays?! What kind of backwards Ruby tutorial is this?
   Besides the tick construct you'll be spending a lot of time in DragonRuby, especially early on,
   "feeding" Arrays to the Dragon. So what is an array? It's a list of data accessed by an index. This
   could be any kind of data: words, numbers, truth values, more arrays, hashes, or any combination. So
   what does that look like and how do we use it?
-=end
 
+```rb
 [1, 2, 3, 4, 5]
 [12345, "?", "an idiot's luggage", true, ["space", "ball"], {luggage: 12345}]
-
-# To grab a piece of data in the list, use an index number, starting from 0 in square brackets:
-
+```
+To grab a piece of data in the list, use an index number, starting from 0 in square brackets:
+```rb
 puts [1,2,3,4,5][0]
-
-# that will result in "1" because it is the element at index 0. You can also accomplish this with:
-
+```
+that will result in "1" because it is the element at index 0. You can also accomplish this with:
+```rb
 puts [1,2,3,4,5].first
-
-# To access the last value, use a -1 for the index. This works for any negative index to get the nth
-# Value from the end. Ex:
-
+```
+To access the last value, use a -1 for the index. This works for any negative index to get the nth
+Value from the end. Ex:
+```rb
 puts [1,2,3,4,5][-1]
-
-# or
-
+```
+or
+```rb
 puts [1,2,3,4,5].last
-
-# to get "5". We can also ask for a sub-list by giving a pair of  comma-seperated values. The first is
-# the starting index while the second is the number of values.
-
+```
+ to get "5". We can also ask for a sub-list by giving a pair of  comma-seperated values. The first is
+ the starting index while the second is the number of values.
+```rb
 puts [1,2,3,4,5][1,3]
+```
 
-=begin
   will give [2,3,4] because we start at index 1 and ask for three values. Another core feature of
   arrays that we'll look at in more detail soon is the ability to concatenate a new array or value
   to a list of arrays. For example:
-=end
 
+```rb
 puts [1,2,3,4,5] << 6
-
-=begin
+```
   will put the 6 at the end of the array before showing the result.
   In DragonRuby you'll generally spend more time creating arrays than acessing them. For now we'll
   leave it there. It's more important that we can recognize an array and its square notation than worry
   about all the available methods it can use for now. You haven't seen the last of the array,
-=end
 
-=begin
-  Variables
+
+#  Variables
   Yes, finally, a true intro topic.
   Data can be very hard to process if it isn't stored in some fashion. This is where the variable comes in.
   Variables are developer defined words that store data or object refrences. For now we'll just talk about
@@ -174,17 +170,16 @@ puts [1,2,3,4,5] << 6
   you may be used to. Instead I will commit a Ruby sin and use the global variable scope when showing
   these examples. The correct DragonRuby way will be brought up once we've covered a few of its particular
   features. And now, without further ado... a variable!
-=end
 
+```rb
 $five = 5
+```
 
-=begin
   Marvelous isn't it? It's just pouring out meaning an expression in a way that a digit can't. Ahem...
   Well, maybe not, but that's the example and I'm sticking to it. The "$" at the beginning means
   that it's a global variable. You should use these sparingly if ever, but it can be a quick and
   easy tool for developing, so don't discount its value. Now for some more examples:
-=end
-
+```rb
 $word = "bird"
 $summer_of_love = 1969
 $shopping_list = ["eggs", "whipped cream", "hammer"]
@@ -192,8 +187,8 @@ $the_answer = 6 * 8 #I swear!
 $the_world_is_flat = false
 $best_pizza_toppping = "pineapple"
 $cheese_available = [["cheddar", false], ["swiss", false]]
+```
 
-=begin
   As you can see, there are many uses for a variable, both practical and impractical. In DragonRuby, you'll
   have a structure called args.state that will hold you variables for you, more on that soon. There are
   a couple more type of variables you may run across, like an instance variable (@ttribute) and a class
@@ -201,49 +196,46 @@ $cheese_available = [["cheddar", false], ["swiss", false]]
   a :symbol. While they have uses beyond Hashes, we'll discuss them in more detail when we start looking
   at Hashes.
   Now let's combine some elements from the last three sections.
-=end
 
+```rb
 def array_of_five
   [1,2,3,4,5]
 end
 
 $my_array = array_of_five
-
-# We've stored the return value of array_of_five into $my_array.
-
+```
+We've stored the return value of array_of_five into $my_array.
+```rb
 $my_array << 6
+```
+`[1,2,3,4,5,6]`
 
-# [1,2,3,4,5,6]
-
-# Now we'll set a value in the array by index.
-
+Now we'll set a value in the array by index.
+```rb
 $my_array[2] = 10
-
-# [1,2,10,4,5,6]
-
+```
+`[1,2,10,4,5,6]`
+```rb
 def return_first_element(array)
   array.first
 end
 
 puts return_first_element($my_array)
+```
+`1`
 
-# 1
-
-
-=begin
   As you can see, there are a number of uses for variables just with arrays. As we add in more data
   types, we'll begin to really unlock the power of Ruby.
-=end
 
-=begin
-  Strings
+
+#  Strings
   We've already seen a couple examples of strings in previous examples."Hello", "World", "Dave", etc. There
   are two common ways to denote strings, with either single or double quotes. The general rule of thumb
   is to use single quotes if you don't plan to change the string and double quotes if you do. The reason
   for this will bring us to the main topic of strings in ruby, String Interpolation. Interpolating a
   string means to substitute the values of variables or methods inline. You should pretty much always
   use this method of creating a complex string for the sake of speed efficiency. Here are some examples:
-=end
+
 
 p "Two plus three equals #{2 + 3}"
 p "The time is currently #{Time.now}"
