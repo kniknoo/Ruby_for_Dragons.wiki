@@ -29,7 +29,9 @@ API Listing
   A Basic method:
 
 `def a_basic_method`
+
   `"I am a basic method!"`
+
 `end`
 
 uncomment (Remove the '#') below to call the above method
