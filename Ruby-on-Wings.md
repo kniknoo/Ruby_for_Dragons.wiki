@@ -1,4 +1,3 @@
-=begin
 Def
 Array
 Variable
@@ -12,34 +11,30 @@ Map
 Hash - ADV
 Class - ADV
 API Listing
-=end
 
 
 
-=begin
-  A Few Words about Ruby
-  #TODO Brief history and touch on ruby culture, including Matz and Why?
-  #TODO Overview of ruby paradigms. AKA What IS Ruby?
-=end
 
-=begin
-  Methods
+# A Few Words about Ruby
+  TODO Brief history and touch on ruby culture, including Matz and Why?
+  TODO Overview of ruby paradigms. AKA What IS Ruby?
+
+
+#  Methods
   Our overview of Ruby starts with defining a method. Why? In DragonRuby, everything we do will be
   centered around a particular method called "tick". For now, we'll demonstrate the basic structure
   of a method. Why do we say "method" instead of "function"? Everything in ruby is "secretly" an
   object. That's not important to dwell on now, but note you'll see Ruby folk favor the "method"
   terminology.
   A Basic method:
-=end
 
-def a_basic_method
-  "I am a basic method!"
-end
+`def a_basic_method`
+  `"I am a basic method!"`
+`end`
 
-# uncomment (Remove the '#') below to call the above method
-# a_basic_method
+uncomment (Remove the '#') below to call the above method
+a_basic_method
 
-=begin
   This is about as basic as a method can get, We start with the "def" keyword and end with "end".
   After def we have the name of the method. In Ruby these are always snake_cased. On the middle line,
   indented by two spaces, is the body of the method. In this case it simply returns the message
@@ -47,16 +42,15 @@ end
   return values from a function. In ruby, however, the last evaluation in a method is returned as the
   result of the entire method.
   Here is an example of a method with arguments:
-=end
 
-def echo(word)
-  word
-end
+`def echo(word)`
+  `word`
+`end`
 
-# echo("Hello")
-# echo "Hello"
-# echo 2
-# echo "Doowutyalike"
+` echo("Hello")`
+ `echo "Hello"`
+ `echo 2`
+ `echo "Doowutyalike"`
 
 =begin
   The echo method takes in a value of any kind and hands it right back to you. Nothing too special,
