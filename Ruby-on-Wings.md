@@ -236,7 +236,7 @@ puts return_first_element($my_array)
   string means to substitute the values of variables or methods inline. You should pretty much always
   use this method of creating a complex string for the sake of speed efficiency. Here are some examples:
 
-
+```rb
 p "Two plus three equals #{2 + 3}"
 p "The time is currently #{Time.now}"
 
@@ -245,8 +245,8 @@ def hello_to(name)
 end
 
 p hello_to("Rasputin")
+```
 
-=begin
   Take note of a few things in these examples. First off, "p" is being used to show the result on the
   screen. It's subtle difference from other print commands is that it returns its value in addition to
   showing it on the screen. "puts" behaves very similarly except it returns "nil", a value we'll discuss
@@ -255,8 +255,7 @@ p hello_to("Rasputin")
   use double quotes because of interpolation, it would not work, and give you a literal result with
   single quotes. One more way to work with strings that can be helpful, especially when formatting
   digits is to use % format strings. It's a bit of a complex topic but here are two common examples:
-=end
-
+```rb
 p "$%d.%02d" % [30,3]
 
 # $30.03
@@ -264,16 +263,16 @@ p "$%d.%02d" % [30,3]
 p "%02d:%02d" % [7, 15]
 
 # 07:15
+```
 
-=begin
   The first example starts with a literal $. The percent sign (in double quotes) starts a format string.
   The 0 is the padding we want to use. The 2 is the number of digits we want represented, regardless of
   how few digits the number has. The d states that it will be a digit value, as opposed to a float. From
   there everything else is either literal or a variation of the above formula. So what happens if you
   want to actually us a "%" ? This is where we "escape" a character by prefixing it with an escape
   character. In this case it will be "%" (%%) in most others it will be "\". For example:
-=end
 
+```rb
 p "Gotta give it %3d%%" % [110]
 
 # Gotta give it 110%
@@ -290,22 +289,22 @@ puts "We\nare\neach\non\nnew\nlines."
 # on
 # new
 # lines.
+```
 
-=begin
   As the message above implies, "\n" is a signal to the output to go to the next line. You'll see this
   along with the occasional "\t" for <TAB> and rarely "\r\n" on Windows files.
   This should be enough to get started on Strings. As with everything, there is a lot more to learn!
-=end
 
 
-=begin
-  Numerics
+
+
+#  Numerics
   Ah, the mighty number. Along with logic, it makes up the core of any computer programming langauge. Ruby
   supports a variety of numeric types, but in DragonRuby we'll typically focus on Integers (Fixnums) and
   Floats. Most basic math operations work just as you'd expect them to, with the exception of integer
   division, which is what would typically be called "floor division".
-=end
 
+```rb
 2 + 3
 
 # 5
@@ -375,15 +374,14 @@ puts "We\nare\neach\non\nnew\nlines."
 [0,5,100, -3, 6].min
 
 # -6
+```
 
-=begin
   As always, there is plenty more to cover, but this should get you started
   working with mathematic operations.
-=end
 
 
-=begin
-  Booleans
+
+#  Booleans
   The next few sections will cover some of the logical operations we can perform in Ruby. First, a bit
   a Boolean values. At its core, any Boolean system is going to refer to True and False and logical
   operations that can be berformed with them, such as "and" and "or". In Ruby, we take it one step
@@ -395,8 +393,8 @@ puts "We\nare\neach\non\nnew\nlines."
   While we have a full range of logical operations we can perform, such as bit-shifting, the most
   important early operations to understand are "and / &" and "or / |". I'll be using the symbols in
   the examples, but the words (almost) work the same.
-=end
 
+```rb
 true & true
 
 # true
@@ -412,27 +410,27 @@ true & false
 false | false
 
 # false
+```
 
-=begin
   Ruby uses what is called "short circuit logic" when doing logical comparison. This means that if it
   can determine the state of truth in a series of booleans, it will skip the extra work to compare
   everything. For example:
-=end
 
+```rb
 true | false | true | false
 
-# true at the first value, remaining three are igmored.
+# true at the first value, remaining three are ignored.
 
 false & true & true & true
 
 # false at the first value, remaining three are ignored.
+```
 
-=begin
   While you will occasionally directly use boolean values to represent game state, you will often use
   comparisons to generate Boolean values. The comparison operators in Ruby are "==, !=, >, <, >=, <=". In
   many cases these comparisons will be done as Numerics, but equality in strings works just as well.
-=end
 
+```rb
 5 > 0
 
 # true
@@ -456,8 +454,8 @@ false & true & true & true
 "steve" == "dave"
 
 # false
+```
 
-=begin
   Beware of a common mistake that everyone makes from time to time. If you accidentally try to compare
   with something like "$bob = 'bob'" instead of "==" you will always get true because of the truthiness
   mentioned above. Setting a variable returns the contents of that variable, itself a truthy state...
@@ -465,20 +463,20 @@ false & true & true & true
   do variable assignments in a comparison, and look there first for strange Boolean results. Note there
   is also a "===" comparison, but that one works in a very unusual and loose way that will make more
   sense in the next section. Which brings us to...
-=end
 
 
 
-=begin
-  If, Unless, and Case
+
+
+#  If, Unless, and Case
   At the heart of any computer language down to assembly, decision making is a critical part of program
   flow. Now that we've taken a look at Truthiness, let's see how to use this to make decisions in Ruby.
   First let's look at If and Unless. Both of these keywords can be used to set up an "if" structure, but
   unless has the excat opposite meaning. If something were to work when true on an if, it would work with
   false on an Unless. Let's see what I mean.
-=end
 
 
+```rb
 def bool_or_echo(word)
   if word == true
     puts "You got true!"
@@ -516,9 +514,9 @@ end
 puts "Truth remains truth!" if true
 
 puts "Mathematics has not broken down." unless 1 == 0
+```
 
-=begin
-  So what happens if you have som every detailed ways of interpreting a value? Do yo just keep typing
+  So what happens if you have some very detailed ways of interpreting a value? Do yo just keep typing
   "elsif" after "elsif"? Fortunately we have a shorthand for complex comparisons called a "case"
   statement. At the end of the last section, I mentioned a "===" operator. Behind the scenes, that
   is what the case statement uses, so a good way to understand the nuances of "===" is to see how a
@@ -526,8 +524,8 @@ puts "Mathematics has not broken down." unless 1 == 0
   you to check within groups to see if it is included, rather than a one to one comparison. For now
   we'll treat everything as a "==", but I'll bring up this point again when discussing ranges in a few
   sections. Let's look at a simple case example.
-=end
 
+```rb
 def truth_or_dave(word)
   case word
   when true then "That is true."
@@ -543,40 +541,40 @@ end
 truth_or_dave "Dave"
 
 # That is Dave.
+```
 
-=begin
   Notice that if you write it as a one-liner, you need the word "then", but for a multi-line response
   you should NOT use "then". In some other languages, you need to explicitly add a break (or similar)
   after each response so it doesn't "fall through" to the next comparison. In Ruby this is automatic,
   in the rare case that fall-through is a desired behavior, you'll have to set it up.
   There is one other related structure that you'll occasionally see called a Ternary. This is used when
-  you have exactly one true or false decision and a succinct reponse. It comes in the form
+  you have exactly one true or false decision and a succinct response. It comes in the form
   "comparison ? true_result : false_result" For instance:
-=end
 
+```rb
 $balance = 30
 
 p $balance > 0 ? "We owe you." : "You owe us."
+```
+Of course this isn't a great example, what happens if $balance == 0 ?
 
-# Of course this isn't a great example, what happens if $balance == 0 ?
 
-=begin
   I wouldn't recommend jumping right into Ternary, but it will be important that you recognize when
   somebody uses them in code you're reading.
   A useful tip to know is that Ruby has a convention of writing question marks at the end of methods
   that return a boolean. For example "0,zero?" and "5.positive?" When writing a method that returns a
   boolean, keep this convention in mind.
-=end
 
 
-=begin
-  While and Until
+
+
+#  While and Until
   The ability to create loops is another fundamental tool of any programming language. One of Ruby's
   biggest quirks that you'll notice first thing comes from the way "idiomatic" Ruby handles iteration.
   This is one place that we'll break conventions with idiomatic Ruby to talk about a lesser used,
   but efficient and familiar looping structure, the "while" loop. A basic example:
-=end
 
+```rb
 def print_times(word, times)
   x = 0
   while x < times
@@ -598,12 +596,12 @@ def print_until(word, times)
 end
 
 print_until("Hello!", 5)
+```
 
-=begin
   While I've written it out explicitly above, you'll rarely actually see "x = x + 1". Instead, there is
   a common shorthand.
-=end
 
+```rb
 def puts_count(count)
   x = 0
   while x < count
@@ -613,21 +611,21 @@ def puts_count(count)
 end
 
 puts_count(10)
+```
 
-=begin
   Ruby has for loops, but I've barely ever seen one. There are other ways to express this that we'll cover
   shortly. If you must, you'll find the syntax online, it's about like c or python.
-=end
 
-=begin
-  Beginning Blocks
-  We'll start into our lok at "blocks" by exploring Times and Each.
+
+
+#  Beginning Blocks
+  We'll start into our look at "blocks" by exploring Times and Each.
   Times is similar to while above, but will use a "block" to achieve the same thing. A block in Ruby can
   be a bit hard to define in a way that doesn't sound like a method, but blocks tend to be made to work
   procedurally over an array of data with minimal syntax. Let's look at an example that mimics behavior
   in our while loop from the last section.
-=end
 
+```rb
 def counting_block(count)
   count.times do |index|
     puts index + 1
@@ -641,8 +639,8 @@ def multiply_all_by_two(count)
 end
 
 multiply_all_by_two(5)
+```
 
-=begin
   Everything that comes after "times" in the above two examples are blocks. Inside of the pair of pipes,
   or goalposts | | , times will provide an iterator starting at 0. In both cases I've named this "index"
   though you will often see people use "i" here as is common in for loops.
@@ -652,8 +650,8 @@ multiply_all_by_two(5)
   should be noted that this block is very attractive to use, but very expensive when used a lot. For
   now we'll look at how it works in order to build on the idea when we look at "map". You use "each"
   when you want to perform an operation on each element of an of array. For example:
-=end
 
+```rb
 $numbers = [3, 8, 2, 6, 1]
 $numbers.each {|number| print number}
 
@@ -665,34 +663,34 @@ $things.each {|thing| puts "I have a #{thing}."}
 # I have a cat.
 # I have a bat.
 # I have a language by Matz.
+```
 
-=begin
   Much like "times" provided an index from the | | , each provides each element. While these are simple
   and trivial examples to introduce you to blocks, the can be very powerful and complex array processors.
   As I said before, however, this can be a very expensive operation when a lot of data is involved, so do
   not rely on it. Using a while to access the index of an array can be more efficient. It's always about
   the right tool for the job.
-=end
 
-=begin
-  Ranges and Step
+
+
+#  Ranges and Step
   In addition to writing out a collection of data, yo may wish to programmatically generate it. For this
   we have Ranges. While ranges can exist in a few forms, you'll intially recognize them by a pair of
   numbers separated by two or three dots: (1..5)  (1...10) . These are an inclusiive and exclusive range,
   respectively. Let's find out what that means.
-=end
 
+```rb
 (1..10).each {|number| puts number}
 (1...10).each {|number| puts number}
+```
 
-=begin
   In the first example above, "10" is printed. In the second example, it is not. The latter is "exclusive",
   meaning it excludes the final number. Pay close attention to the number of dots and think of a mnemonic
   to remind you early on, maybe that the final number has backed away and left a dot in its place.
   Beyond a simple value range, you can "chain" a method called step that will give you regular intervals of
   numbers in a range. For instance:
-=end
 
+```rb
 (0..20).step(2).each {|number| puts number}
 
 # will give you every even number from 0 to 20, while
@@ -700,23 +698,23 @@ $things.each {|thing| puts "I have a #{thing}."}
 (3..24).step(3).each {|number| puts number}
 
 # will give you every third number from 3 to 24
+```
 
-=begin
   "step" is the first "chained" method we've seen. First a range is generated, then step filters down the
   numbers by intervals of the argument, then each takes that array and puts each element of it. Method
   chains and blocks in conjunction can make for some very powerful expressions when practiced regularly.
   Listing every method is beyond the scope of this, but a lot of your Ruby progress will involve leraning
   how, when, and why to use powerful and concise syntax. We'll see a few practical examples at the end of
   the next section.
-=end
 
-=begin
+
+
   We'll conclude the beginner section with an intermediate level method that you'll use frequently in
   DragonRuby, "map". On its surface, map is a lot like each, but they work in slightly different ways. The
   big difference with map is that it always returns an array of every evaluation from its input. Let's
   first look at a trivial example.
-=end
 
+```rb
 $num_array = (2..10).step(2).map {|num| num**2}
 p $num_array
 
@@ -726,8 +724,8 @@ $the_letters = ('a'..'z').map {|letter| "The letter #{letter}"}
 p $the_letters
 
 # ["The letter a", "The letter b", ... "The letter z"]
+```
 
-=begin
   The first example returns the square of every other number from 2 to 10. The second makes a range out
   of the alphabet, interpolates into into a message, and returns an array of the message repeated for
   each letter. While these examples are trivial, this is how you will start out building large numbers of
@@ -737,8 +735,8 @@ p $the_letters
   There will be some new syntax here and I leave it as an exercise to you to figure out how they work.
   Everything can be found by googling or looking through the Ruby API, now is a good time to get to know
   how to do a lot of both. ;)
-=end
 
+```rb
 def hex_to_rgb(hex)
   hex.gsub("#", "").chars.each_slice(2).map {|e| e.join.to_i(16)}
 end
@@ -749,3 +747,4 @@ end
 
 p hex_to_rgb '#FF00FF'
 p rgb_to_hex [255, 0, 255]
+```
