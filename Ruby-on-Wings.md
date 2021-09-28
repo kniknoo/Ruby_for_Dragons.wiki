@@ -28,11 +28,11 @@ API Listing
   terminology.
   A Basic method:
 
-`def a_basic_method`
+`def a_basic_method
 
-  `"I am a basic method!"`
+  "I am a basic method!"
 
-`end`
+end`
 
 uncomment (Remove the '#') below to call the above method
 a_basic_method
